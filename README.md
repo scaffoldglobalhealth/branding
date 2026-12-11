@@ -89,13 +89,13 @@ code, pre { font-family: var(--sgh-font-mono); }
 
 ### 2. Docusaurus v3 Websites
 
-Install directly from GitHub:
+Install directly from GitHub (the `scaffoldglobalhealth/branding` repository must remain **public** so jsDelivr CDN and unauthenticated CI / Cloudflare Pages / Docker `npm ci` builds can fetch it over HTTPS):
 
 ```bash
 npm install github:scaffoldglobalhealth/branding
 ```
 
-Reference the generated Infima CSS and navbar/favicon helper in `docusaurus.config.js`:
+#### CommonJS (`docusaurus.config.js` with `module.exports`)
 
 ```js
 const brand = require('@scaffoldglobalhealth/branding/docusaurus/config');
@@ -123,6 +123,68 @@ module.exports = {
   },
 };
 ```
+
+#### ESM (`docusaurus.config.js` with `import` / `export default`)
+
+```js
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const brand = require('@scaffoldglobalhealth/branding/docusaurus/config');
+const cdnBase = brand.organisation.cdnBase;
+
+export default {
+  favicon: brand.favicon,
+  presets: [
+    [
+      'classic',
+      {
+        theme: {
+          customCss: [
+            require.resolve('@scaffoldglobalhealth/branding/docusaurus/css'),
+            './src/css/custom.css',
+          ],
+        },
+      },
+    ],
+  ],
+  themeConfig: {
+    colorMode: brand.colorMode,
+    navbar: {
+      title: 'My Manual',
+      // Use `brand.navbarLogo` for the full horizontal logo, or `brackets.png`
+      // for a compact product header paired with `brand.navbarLogo.srcDark` in a dark footer:
+      logo: {
+        alt: 'Scaffold Global Health',
+        src: `${cdnBase}/assets/logos/brackets.png`,
+      },
+    },
+    footer: {
+      style: 'dark',
+      logo: {
+        alt: 'Scaffold Global Health',
+        src: brand.navbarLogo.srcDark,
+        href: brand.organisation.url,
+        width: 180,
+      },
+    },
+  },
+};
+```
+
+#### Pulling Brand Updates in Downstream Docusaurus Sites
+
+Because `package-lock.json` pins GitHub dependencies to a specific commit SHA, re-run the install command in any downstream Docusaurus repo after pushing updates to `branding`:
+
+```bash
+npm install github:scaffoldglobalhealth/branding
+```
+
+Then run `npm run build` and commit the updated `package-lock.json`.
+
+- **Images via jsDelivr `@main`**: Refresh automatically once the CDN cache clears (you can purge immediately via `https://purge.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/...`).
+- **CSS tokens & `brand-config.js`**: Pinned in `package-lock.json` and update when you re-run `npm install github:scaffoldglobalhealth/branding`.
+- **Alpine Docker builds**: If your `Dockerfile` builds from `node:20-alpine`, add `RUN apk add --no-cache git` in the builder stage so `npm ci` always has `git` available alongside HTTPS tarball fetches.
 
 ### 3. Quarto Websites, RevealJS Slides & Typst PDFs (Quarto `>= 1.8`)
 
