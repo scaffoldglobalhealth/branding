@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banners/banner-dark.png">
-    <img src="assets/banners/banner-light.png" alt="Scaffold Global Health Banner" width="100%">
-  </picture>
-</p>
-
 # Scaffold Global Health — Brand & Style Guide
 
 This repository is the **single source of truth** for Scaffold Global Health's visual identity across websites (plain HTML & Docusaurus), Quarto websites, RevealJS slides, and Typst PDFs.
