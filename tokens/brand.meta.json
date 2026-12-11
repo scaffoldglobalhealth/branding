@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "organisation": {
+    "name": "Scaffold Global Health",
+    "shortName": "Scaffold",
+    "tagline": "Global Health Brand & Design System",
+    "url": "https://scaffoldglobalhealth.org",
+    "githubOrg": "scaffoldglobalhealth",
+    "repo": "branding",
+    "cdnBase": "https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main"
+  },
+  "googleFonts": [
+    {
+      "family": "Ubuntu",
+      "weights": [400, 500, 700],
+      "role": "Headings"
+    },
+    {
+      "family": "Inter",
+      "weights": [400, 500, 600, 700],
+      "role": "Body & UI"
+    },
+    {
+      "family": "Ubuntu Mono",
+      "weights": [400, 700],
+      "role": "Code & Monospace"
+    }
+  ],
+  "assets": {
+    "logos": {
+      "horizontalLight": "assets/logos/logo-horizontal.png",
+      "horizontalDark": "assets/logos/logo-horizontal-dark.png",
+      "stackedLight": "assets/logos/logo-stacked.png",
+      "stackedDark": "assets/logos/logo-stacked-dark.png",
+      "brackets": "assets/logos/brackets.png",
+      "faviconPng": "assets/logos/favicon.png",
+      "faviconIco": "assets/logos/favicon.ico"
+    },
+    "banners": {
+      "light": "assets/banners/banner-light.png",
+      "white": "assets/banners/banner-white.png",
+      "dark": "assets/banners/banner-dark.png",
+      "transparent": "assets/banners/banner-transparent.png"
+    }
+  }
+}

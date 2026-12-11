@@ -1,0 +1,34 @@
+{
+  "name": "@scaffoldglobalhealth/branding",
+  "version": "1.0.0",
+  "description": "Scaffold Global Health single-source-of-truth design tokens (W3C DTCG), logos, banners, Posit/Quarto brand extension, and Docusaurus theme.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scaffoldglobalhealth/branding.git"
+  },
+  "license": "MIT",
+  "files": [
+    "assets/",
+    "dist/",
+    "tokens/",
+    "_brand.yml",
+    "_extensions/",
+    "README.md"
+  ],
+  "exports": {
+    "./css": "./dist/css/tokens.css",
+    "./fonts": "./dist/css/fonts.css",
+    "./scss": "./dist/scss/_tokens.scss",
+    "./docusaurus/css": "./dist/docusaurus/custom.css",
+    "./docusaurus/config": "./dist/docusaurus/brand-config.js",
+    "./quarto/revealjs": "./dist/quarto/revealjs-scaffold.scss",
+    "./tokens": "./tokens/tokens.json",
+    "./tokens/flat": "./dist/json/tokens.flat.json",
+    "./meta": "./tokens/brand.meta.json",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "build": "./scripts/build.sh",
+    "build:all": "./scripts/build.sh --assets"
+  }
+}

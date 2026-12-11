@@ -1,0 +1,115 @@
+# ============================================================================
+# Scaffold Global Health — Posit / Quarto Brand Specification
+# Auto-generated from tokens/tokens.json (W3C DTCG) — DO NOT EDIT DIRECTLY
+# ============================================================================
+
+meta:
+  name:
+    full: Scaffold Global Health
+    short: Scaffold
+  link:
+    home: https://scaffoldglobalhealth.org
+    github: https://github.com/scaffoldglobalhealth
+
+logo:
+  images:
+    brackets:
+      path: assets/logos/brackets.png
+      alt: Scaffold Global Health brackets mark
+    horizontal-light:
+      path: assets/logos/logo-horizontal.png
+      alt: Scaffold Global Health logo
+    horizontal-dark:
+      path: assets/logos/logo-horizontal-dark.png
+      alt: Scaffold Global Health logo (dark mode)
+    stacked-light:
+      path: assets/logos/logo-stacked.png
+      alt: Scaffold Global Health stacked logo
+    stacked-dark:
+      path: assets/logos/logo-stacked-dark.png
+      alt: Scaffold Global Health stacked logo (dark mode)
+  small: brackets
+  medium:
+    light: horizontal-light
+    dark: horizontal-dark
+  large:
+    light: stacked-light
+    dark: stacked-dark
+
+color:
+  palette:
+    brand-red: "#FF0000"
+    crimson: "#C8102E"
+    crimson-dark: "#A40D26"
+    coral-crimson: "#F25C71"
+    black: "#000000"
+    charcoal: "#111111"
+    dark-surface: "#1C1B1B"
+    dark-subtle: "#262525"
+    brand-grey: "#767171"
+    muted-light: "#5E5A5A"
+    muted-dark: "#B0ACAA"
+    banner-grey: "#AEAAA8"
+    canvas-light: "#E8E7E7"
+    surface-light: "#F7F6F6"
+    white: "#FFFFFF"
+    off-white: "#F5F4F4"
+    success-light: "#157347"
+    success-dark: "#4ADE80"
+    warning-light: "#9A5B00"
+    warning-dark: "#FBBF24"
+    info-light: "#0B5ED7"
+    info-dark: "#60A5FA"
+  light: white
+  dark: charcoal
+  foreground:
+    light: charcoal
+    dark: off-white
+  background:
+    light: white
+    dark: charcoal
+  primary:
+    light: crimson
+    dark: coral-crimson
+  secondary:
+    light: brand-grey
+    dark: muted-dark
+  tertiary:
+    light: surface-light
+    dark: dark-surface
+  success:
+    light: success-light
+    dark: success-dark
+  warning:
+    light: warning-light
+    dark: warning-dark
+  danger:
+    light: crimson
+    dark: coral-crimson
+  info:
+    light: info-light
+    dark: info-dark
+
+typography:
+  fonts:
+    - family: Ubuntu
+      source: google
+      weight: [400, 500, 700]
+    - family: Inter
+      source: google
+      weight: [400, 500, 600, 700]
+    - family: Ubuntu Mono
+      source: google
+      weight: [400, 700]
+  base:
+    family: Inter
+    line-height: 1.6
+  headings:
+    family: Ubuntu
+    weight: 700
+    line-height: 1.2
+  monospace:
+    family: Ubuntu Mono
+  link:
+    color: primary
+    decoration: underline

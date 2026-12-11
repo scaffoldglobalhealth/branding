@@ -1,0 +1,49 @@
+/* ==========================================================================
+ * Scaffold Global Health — Docusaurus v3 Infima Theme
+ * Auto-generated from tokens/tokens.json (W3C DTCG) — DO NOT EDIT DIRECTLY
+ * ========================================================================== */
+
+@import '../css/fonts.css';
+@import '../css/tokens.css';
+
+:root {
+  --ifm-color-primary: #C8102E;
+  --ifm-color-primary-dark: #A40D26;
+  --ifm-color-primary-darker: #8A0B20;
+  --ifm-color-primary-darkest: #6E091A;
+  --ifm-color-primary-light: #D92B47;
+  --ifm-color-primary-lighter: #E54B63;
+  --ifm-color-primary-lightest: #F25C71;
+
+  --ifm-background-color: #FFFFFF;
+  --ifm-background-surface-color: #F7F6F6;
+  --ifm-font-color-base: #111111;
+  --ifm-font-color-secondary: #5E5A5A;
+  --ifm-toc-border-color: #D6D3D1;
+  --ifm-hr-border-color: #D6D3D1;
+
+  --ifm-font-family-base: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ifm-heading-font-family: Ubuntu, system-ui, -apple-system, sans-serif;
+  --ifm-font-family-monospace: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ifm-heading-font-weight: 700;
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(200, 16, 46, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #F25C71;
+  --ifm-color-primary-dark: #E54B63;
+  --ifm-color-primary-darker: #D92B47;
+  --ifm-color-primary-darkest: #C8102E;
+  --ifm-color-primary-light: #FF7A8C;
+  --ifm-color-primary-lighter: #FF96A5;
+  --ifm-color-primary-lightest: #FFB3BE;
+
+  --ifm-background-color: #111111;
+  --ifm-background-surface-color: #1C1B1B;
+  --ifm-font-color-base: #F5F4F4;
+  --ifm-font-color-secondary: #B0ACAA;
+  --ifm-toc-border-color: #3B3838;
+  --ifm-hr-border-color: #3B3838;
+  --docusaurus-highlighted-code-line-bg: rgba(242, 92, 113, 0.16);
+}

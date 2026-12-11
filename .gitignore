@@ -1,0 +1,22 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Quarto build scratch
+.quarto/
+_site/
+
+# Node (if anyone runs npm locally)
+node_modules/
+
+# Note: assets/, dist/, _brand.yml, and _extensions/ are intentionally
+# committed so Quarto extensions, jsDelivr CDN URLs, and git-based npm
+# installs work without requiring a build step in downstream repos.

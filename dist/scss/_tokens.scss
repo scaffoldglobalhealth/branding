@@ -1,0 +1,62 @@
+// ============================================================================
+// Scaffold Global Health — SCSS Design Tokens
+// Auto-generated from tokens/tokens.json (W3C DTCG) — DO NOT EDIT DIRECTLY
+// ============================================================================
+
+// Brand primitives
+$sgh-brand-red: #FF0000;
+$sgh-brand-crimson: #C8102E;
+$sgh-brand-crimson-dark: #A40D26;
+$sgh-brand-crimson-darker: #8A0B20;
+$sgh-brand-crimson-darkest: #6E091A;
+$sgh-brand-crimson-light: #D92B47;
+$sgh-brand-crimson-lighter: #E54B63;
+$sgh-brand-crimson-lightest: #F25C71;
+$sgh-brand-coral-light: #FF7A8C;
+$sgh-brand-coral-lighter: #FF96A5;
+$sgh-brand-coral-lightest: #FFB3BE;
+$sgh-brand-black: #000000;
+$sgh-brand-charcoal: #111111;
+$sgh-brand-grey: #767171;
+$sgh-brand-silver: #AEAAA8;
+$sgh-brand-canvas-light: #E8E7E7;
+$sgh-brand-white: #FFFFFF;
+
+// Semantic light tokens
+$sgh-light-background: #FFFFFF;
+$sgh-light-surface: #F7F6F6;
+$sgh-light-surface-subtle: #E8E7E7;
+$sgh-light-foreground: #111111;
+$sgh-light-foreground-muted: #5E5A5A;
+$sgh-light-border: #D6D3D1;
+$sgh-light-primary: #C8102E;
+$sgh-light-primary-hover: #A40D26;
+$sgh-light-primary-foreground: #FFFFFF;
+$sgh-light-secondary: #767171;
+$sgh-light-accent: #C8102E;
+$sgh-light-success: #157347;
+$sgh-light-warning: #9A5B00;
+$sgh-light-danger: #C8102E;
+$sgh-light-info: #0B5ED7;
+
+// Semantic dark tokens
+$sgh-dark-background: #111111;
+$sgh-dark-surface: #1C1B1B;
+$sgh-dark-surface-subtle: #262525;
+$sgh-dark-foreground: #F5F4F4;
+$sgh-dark-foreground-muted: #B0ACAA;
+$sgh-dark-border: #3B3838;
+$sgh-dark-primary: #F25C71;
+$sgh-dark-primary-hover: #FF7A8C;
+$sgh-dark-primary-foreground: #111111;
+$sgh-dark-secondary: #B0ACAA;
+$sgh-dark-accent: #F25C71;
+$sgh-dark-success: #4ADE80;
+$sgh-dark-warning: #FBBF24;
+$sgh-dark-danger: #F25C71;
+$sgh-dark-info: #60A5FA;
+
+// Typography
+$sgh-font-heading: Ubuntu, system-ui, -apple-system, sans-serif;
+$sgh-font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$sgh-font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
