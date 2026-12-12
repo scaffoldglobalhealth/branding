@@ -33,8 +33,7 @@
 
 ;; Brand logo colors (matching generate_logos.scm)
 (define COL-RED   '(255 0 0))         ;; #FF0000 — brackets
-(define COL-BLACK '(0 0 0))           ;; #000000 — SCAFFOLD (light mode)
-(define COL-GREY  '(118 113 113))     ;; #767171 — GLOBAL HEALTH (light mode)
+(define COL-BLACK '(0 0 0))           ;; #000000 — SCAFFOLD & GLOBAL HEALTH (light mode)
 (define COL-WHITE '(255 255 255))     ;; #FFFFFF — dark mode text
 
 ;; GIMP registered font names (matching generate_logos.scm)
@@ -319,7 +318,7 @@
       (gimp-item-set-name grp-logo "Optional Center Logo (Hidden)")
       (gimp-image-insert-layer img grp-logo 0 0)
       (build-center-logo-variant img grp-logo "Center Logo - Dark"  "Dark"  COL-WHITE COL-WHITE FALSE)
-      (build-center-logo-variant img grp-logo "Center Logo - Light" "Light" COL-BLACK COL-GREY  TRUE)
+      (build-center-logo-variant img grp-logo "Center Logo - Light" "Light" COL-BLACK COL-BLACK TRUE)
       (gimp-item-set-visible grp-logo FALSE))
 
     ;; 4. Embed clean structural vector paths into GIMP's Paths dock

@@ -42,8 +42,9 @@ Also available: [`assets/banners/banner-white.png`](assets/banners/banner-white.
 | ![#C8102E](assets/swatches/brand-crimson.svg) | Primary Crimson *(Light UI)* | `color.brand.crimson` | `#C8102E` | `5.88:1` (AA) vs `#FFFFFF` |
 | ![#A40D26](assets/swatches/brand-crimson-dark.svg) | Crimson Dark *(Hover)* | `color.brand.crimson-dark` | `#A40D26` | `7.88:1` (AAA) vs `#FFFFFF` |
 | ![#F25C71](assets/swatches/brand-crimson-lightest.svg) | Coral Crimson *(Dark UI Primary)* | `color.brand.crimson-lightest` | `#F25C71` | `5.89:1` (AA) vs `#111111` |
+| ![#000000](assets/swatches/brand-black.svg) | Brand Black *(Light Logo Wordmark)* | `color.brand.black` | `#000000` | `21.00:1` (AAA) vs `#FFFFFF` |
 | ![#111111](assets/swatches/brand-charcoal.svg) | Charcoal *(Light Text / Dark BG)* | `color.brand.charcoal` | `#111111` | `18.88:1` (AAA) vs `#FFFFFF` |
-| ![#767171](assets/swatches/brand-grey.svg) | Brand Warm Grey *(`GLOBAL HEALTH`)* | `color.brand.grey` | `#767171` | `4.80:1` (AA) vs `#FFFFFF` |
+| ![#767171](assets/swatches/brand-grey.svg) | Brand Warm Grey *(Secondary Accent)* | `color.brand.grey` | `#767171` | `4.80:1` (AA) vs `#FFFFFF` |
 | ![#AEAAA8](assets/swatches/brand-silver.svg) | Banner Globe Grey | `color.brand.silver` | `#AEAAA8` | `1.87:1` (Decorative) vs `#E8E7E7` |
 | ![#E8E7E7](assets/swatches/brand-canvas-light.svg) | Banner Light Canvas | `color.brand.canvas-light` | `#E8E7E7` | `15.30:1` (AAA) vs `#111111` |
 | ![#FFFFFF](assets/swatches/brand-white.svg) | White | `color.brand.white` | `#FFFFFF` | `18.88:1` (AAA) vs `#111111` |

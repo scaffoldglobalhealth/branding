@@ -35,8 +35,7 @@
 
 ;; Colors (R G B)
 (define COL-RED   '(255 0 0))       ;; #FF0000 — brackets
-(define COL-BLACK '(0 0 0))         ;; #000000 — SCAFFOLD (light mode)
-(define COL-GREY  '(118 113 113))   ;; #767171 — GLOBAL HEALTH (light mode)
+(define COL-BLACK '(0 0 0))         ;; #000000 — SCAFFOLD & GLOBAL HEALTH (light mode)
 (define COL-WHITE '(255 255 255))   ;; #FFFFFF — dark-mode text & white preview BG
 (define COL-DARK  '(17 17 17))      ;; #111111 — dark preview BG
 
@@ -411,11 +410,11 @@
     ;; Build groups 6 -> 1 so top-to-bottom stack order in GIMP is 1, 2, 3, 4, 5, 6
     (let* (
            (g6 (build-stacked-group    img "6 - Stacked Dark"     "Stacked Dark"     MASTER-W MASTER-H COL-WHITE COL-WHITE))
-           (g5 (build-stacked-group    img "5 - Stacked Light"    "Stacked Light"    MASTER-W MASTER-H COL-BLACK COL-GREY))
+           (g5 (build-stacked-group    img "5 - Stacked Light"    "Stacked Light"    MASTER-W MASTER-H COL-BLACK COL-BLACK))
            (g4 (build-horizontal-group img "4 - Horizontal Dark"  "Horizontal Dark"  MASTER-W MASTER-H COL-WHITE COL-WHITE))
            (g3 (build-brackets-group   img "3 - Brackets Favicon" "Favicon"          MASTER-W MASTER-H SZ-BRACKETS-FAVICON))
            (g2 (build-brackets-group   img "2 - Brackets Mark"    "Mark"             MASTER-W MASTER-H SZ-BRACKETS-MARK))
-           (g1 (build-horizontal-group img "1 - Horizontal Light" "Horizontal Light" MASTER-W MASTER-H COL-BLACK COL-GREY))
+           (g1 (build-horizontal-group img "1 - Horizontal Light" "Horizontal Light" MASTER-W MASTER-H COL-BLACK COL-BLACK))
           )
       ;; Default master visibility: only "1 - Horizontal Light" visible
       (isolate-top-level-by-name img "1 - Horizontal Light")
