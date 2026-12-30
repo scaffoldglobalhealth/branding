@@ -31,6 +31,26 @@ Also available: [`assets/banners/banner-white.png`](assets/banners/banner-white.
 
 ---
 
+## Package Hex Logos (`1200 × 1386`, SVG & PNG)
+
+| Package | Light Mode | Dark Mode |
+| :--- | :---: | :---: |
+| **`wireframe`** | <img src="assets/hex/wireframe-light.png" alt="wireframe Hex Light" width="180"> | <img src="assets/hex/wireframe-dark.png" alt="wireframe Hex Dark" width="180"> |
+
+**Hex logo usage notes:**
+- Regenerate all package hex logos (both SVG and PNG) from `tokens/tokens.json` via [`source/hex/generate_hex.sh`](source/hex/generate_hex.sh) (or `./scripts/build.sh --assets`).
+- **GitHub READMEs** (automatic light/dark switching via jsDelivr CDN):
+  ```html
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-dark.svg" />
+    <img alt="wireframe hex logo" src="https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-light.svg" width="160" />
+  </picture>
+  ```
+- **Quarto (`>= 1.8`)**: `quarto add scaffoldglobalhealth/branding` automatically bundles `_extensions/scaffold-brand/assets/hex/` and registers `wireframe-hex-light` / `wireframe-hex-dark` under `logo.images` in `brand.yml`.
+- **Docusaurus v3**: `require('@scaffoldglobalhealth/branding/docusaurus/config').hex.wireframe` exposes `src`, `srcDark`, `svg`, and `svgDark` CDN URLs.
+
+---
+
 ## Colour System
 
 <!-- BEGIN:AUTO-COLOURS -->
@@ -223,6 +243,10 @@ format:
 | Banner: `white` | `assets/banners/banner-white.png` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/banners/banner-white.png` |
 | Banner: `dark` | `assets/banners/banner-dark.png` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/banners/banner-dark.png` |
 | Banner: `transparent` | `assets/banners/banner-transparent.png` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/banners/banner-transparent.png` |
+| Hex (`wireframe`): `lightPng` | `assets/hex/wireframe-light.png` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-light.png` |
+| Hex (`wireframe`): `darkPng` | `assets/hex/wireframe-dark.png` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-dark.png` |
+| Hex (`wireframe`): `lightSvg` | `assets/hex/wireframe-light.svg` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-light.svg` |
+| Hex (`wireframe`): `darkSvg` | `assets/hex/wireframe-dark.svg` | `https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-dark.svg` |
 <!-- END:AUTO-ASSETS -->
 
 ---
@@ -234,7 +258,7 @@ format:
    ```bash
    ./scripts/build.sh
    ```
-3. To also regenerate the GIMP `.xcf` masters and exported logo/banner PNGs first:
+3. To also regenerate the GIMP `.xcf` masters, exported logo/banner PNGs, and package hex logos first:
    ```bash
    ./scripts/build.sh --assets
    ```

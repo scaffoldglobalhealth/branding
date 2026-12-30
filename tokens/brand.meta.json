@@ -41,6 +41,14 @@
       "white": "assets/banners/banner-white.png",
       "dark": "assets/banners/banner-dark.png",
       "transparent": "assets/banners/banner-transparent.png"
+    },
+    "hex": {
+      "wireframe": {
+        "lightPng": "assets/hex/wireframe-light.png",
+        "darkPng": "assets/hex/wireframe-dark.png",
+        "lightSvg": "assets/hex/wireframe-light.svg",
+        "darkSvg": "assets/hex/wireframe-dark.svg"
+      }
     }
   }
 }

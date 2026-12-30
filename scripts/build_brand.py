@@ -10,7 +10,7 @@ Generates:
   - _brand.yml                                  (Posit/Quarto root brand.yml)
   - _extensions/scaffold-brand/_extension.yml   (Quarto >=1.8 Brand Extension)
   - _extensions/scaffold-brand/brand.yml        (Self-contained extension brand.yml)
-  - _extensions/scaffold-brand/assets/*         (Synced logos & banners)
+  - _extensions/scaffold-brand/assets/*         (Synced logos, banners & hex logos)
   - dist/css/fonts.css                          (Google Fonts stylesheet)
   - dist/css/tokens.css                         (CSS custom properties, light + dark)
   - dist/scss/_tokens.scss                      (SCSS variables)
@@ -377,6 +377,18 @@ def generate_docusaurus(tokens: dict[str, dict[str, Any]], meta: dict[str, Any])
 
     org = meta["organisation"]
     cdn = org["cdnBase"]
+    hex_entries = []
+    for pkg, paths in meta["assets"].get("hex", {}).items():
+        hex_entries.append(
+            f"    {pkg}: {{\n"
+            f"      alt: '{pkg} hex logo',\n"
+            f"      src: '{cdn}/{paths['lightPng']}',\n"
+            f"      srcDark: '{cdn}/{paths['darkPng']}',\n"
+            f"      svg: '{cdn}/{paths['lightSvg']}',\n"
+            f"      svgDark: '{cdn}/{paths['darkSvg']}',\n"
+            f"    }},"
+        )
+    hex_block = "\n".join(hex_entries)
     brand_config_js = f"""// Auto-generated from tokens/tokens.json & tokens/brand.meta.json — DO NOT EDIT
 // Usage in docusaurus.config.js:
 //   const brand = require('@scaffoldglobalhealth/branding/docusaurus/config');
@@ -394,6 +406,9 @@ const brand = {{
     white: '{cdn}/{meta["assets"]["banners"]["white"]}',
     dark: '{cdn}/{meta["assets"]["banners"]["dark"]}',
     transparent: '{cdn}/{meta["assets"]["banners"]["transparent"]}',
+  }},
+  hex: {{
+{hex_block}
   }},
   colorMode: {{
     defaultMode: 'light',
@@ -435,6 +450,20 @@ def render_brand_yml(tokens: dict[str, dict[str, Any]], meta: dict[str, Any], as
             return rel_path
         return rel_path.replace("assets/", asset_prefix, 1)
 
+    hex_image_lines = []
+    for pkg, paths in meta["assets"].get("hex", {}).items():
+        hex_image_lines.extend(
+            [
+                f"    {pkg}-hex-light:",
+                f"      path: {ap(paths['lightPng'])}",
+                f"      alt: {pkg} hex logo",
+                f"    {pkg}-hex-dark:",
+                f"      path: {ap(paths['darkPng'])}",
+                f"      alt: {pkg} hex logo (dark mode)",
+            ]
+        )
+    hex_images_block = ("\n" + "\n".join(hex_image_lines)) if hex_image_lines else ""
+
     return f"""# ============================================================================
 # {org['name']} — Posit / Quarto Brand Specification
 # Auto-generated from tokens/tokens.json (W3C DTCG) — DO NOT EDIT DIRECTLY
@@ -464,7 +493,7 @@ logo:
       alt: {org['name']} stacked logo
     stacked-dark:
       path: {ap(logos['stackedDark'])}
-      alt: {org['name']} stacked logo (dark mode)
+      alt: {org['name']} stacked logo (dark mode){hex_images_block}
   small: brackets
   medium:
     light: horizontal-light
@@ -576,9 +605,11 @@ contributes:
     write_text(ext_dir / "_extension.yml", ext_yml)
     write_text(ext_dir / "brand.yml", render_brand_yml(tokens, meta, "assets/"))
 
-    # Sync logos & banners into extension so `quarto add scaffoldglobalhealth/branding` is self-contained
-    for sub in ("logos", "banners"):
+    # Sync logos, banners & hex logos into extension so `quarto add scaffoldglobalhealth/branding` is self-contained
+    for sub in ("logos", "banners", "hex"):
         src_sub = REPO_ROOT / "assets" / sub
+        if not src_sub.is_dir():
+            continue
         dst_sub = ext_assets / sub
         if dst_sub.exists():
             shutil.rmtree(dst_sub)
@@ -713,6 +744,9 @@ def sync_readme_markers(tokens: dict[str, dict[str, Any]], meta: dict[str, Any])
     for group_label, group_dict in (("Logo", meta["assets"]["logos"]), ("Banner", meta["assets"]["banners"])):
         for name, rel in group_dict.items():
             asset_lines.append(f"| {group_label}: `{name}` | `{rel}` | `{cdn}/{rel}` |")
+    for pkg, paths in meta["assets"].get("hex", {}).items():
+        for name, rel in paths.items():
+            asset_lines.append(f"| Hex (`{pkg}`): `{name}` | `{rel}` | `{cdn}/{rel}` |")
 
     def replace_block(text: str, marker: str, body: str) -> str:
         start = f"<!-- BEGIN:{marker} -->"
@@ -748,7 +782,7 @@ def main() -> int:
 
     print(
         f"Built {len(tokens)} W3C DTCG tokens -> CSS, SCSS, Docusaurus, "
-        "Quarto (_brand.yml + extension), JSON, and README swatches."
+        "Quarto (_brand.yml + extension, logos/banners/hex), JSON, and README swatches."
     )
     return 0
 

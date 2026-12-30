@@ -3,7 +3,7 @@
 #
 # Usage:
 #   ./scripts/build.sh           # fast token compile (< 1s)
-#   ./scripts/build.sh --assets  # regenerate GIMP logos & banners first, then compile tokens
+#   ./scripts/build.sh --assets  # regenerate GIMP logos, banners & hex logos first, then compile tokens
 
 set -euo pipefail
 
@@ -15,6 +15,8 @@ if [[ "${1:-}" == "--assets" ]]; then
   "${REPO_ROOT}/source/gimp/generate_logos.sh"
   echo "Regenerating GIMP banner suite..."
   "${REPO_ROOT}/source/gimp/generate_banner.sh"
+  echo "Regenerating package hex logos..."
+  "${REPO_ROOT}/source/hex/generate_hex.sh"
 fi
 
 python3 "${SCRIPT_DIR}/build_brand.py"

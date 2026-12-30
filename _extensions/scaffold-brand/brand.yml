@@ -28,6 +28,12 @@ logo:
     stacked-dark:
       path: assets/logos/logo-stacked-dark.png
       alt: Scaffold Global Health stacked logo (dark mode)
+    wireframe-hex-light:
+      path: assets/hex/wireframe-light.png
+      alt: wireframe hex logo
+    wireframe-hex-dark:
+      path: assets/hex/wireframe-dark.png
+      alt: wireframe hex logo (dark mode)
   small: brackets
   medium:
     light: horizontal-light

@@ -24,6 +24,15 @@ const brand = {
     dark: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/banners/banner-dark.png',
     transparent: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/banners/banner-transparent.png',
   },
+  hex: {
+    wireframe: {
+      alt: 'wireframe hex logo',
+      src: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-light.png',
+      srcDark: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-dark.png',
+      svg: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-light.svg',
+      svgDark: 'https://cdn.jsdelivr.net/gh/scaffoldglobalhealth/branding@main/assets/hex/wireframe-dark.svg',
+    },
+  },
   colorMode: {
     defaultMode: 'light',
     respectPrefersColorScheme: true,
